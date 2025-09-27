@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regular Website - Not a DApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Regular Website</h1>
+        <p>This is a regular website, not a dapp. The extension should detect this and show "Not a DApp" in the popup.</p>
+        
+        <h2>Regular Website Features</h2>
+        <button class="button" onclick="alert('Regular button clicked!')">Regular Button</button>
+        <a href="https://google.com" class="button" style="text-decoration: none; display: inline-block;">External Link</a>
+        
+        <h2>Expected Behavior</h2>
+        <p>When you click the extension popup, it should show:</p>
+        <ul>
+            <li>Status: "Not a DApp"</li>
+            <li>Message: "This site is not detected as a dapp. No verification needed."</li>
+            <li>No verification process should run</li>
+        </ul>
+        
+        <h2>No DApp Indicators</h2>
+        <p>This page has:</p>
+        <ul>
+            <li>❌ No window.ethereum</li>
+            <li>❌ No window.web3</li>
+            <li>❌ No dapp-cert-id meta tag</li>
+            <li>❌ No dapp-related keywords</li>
+            <li>❌ No wallet connection buttons</li>
+        </ul>
+    </div>
+
+    <script>
+        // No web3 objects - this is a regular website
+        console.log('This is a regular website with no dapp features');
+        
+        // Update status
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Regular website loaded - no dapp detection should occur');
+        });
+    </script>
+</body>
+</html>

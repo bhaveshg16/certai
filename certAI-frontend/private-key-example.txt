@@ -1,0 +1,18 @@
+# Example GitHub App Private Key
+# Replace this with your actual private key file (private-key.pem)
+# 
+# This is NOT a real private key - it's just an example format
+# Get your real private key from GitHub App settings
+#
+# Format should be:
+# -----BEGIN RSA PRIVATE KEY-----
+# [Your actual private key content here]
+# -----END RSA PRIVATE KEY-----
+#
+# Instructions:
+# 1. Go to GitHub Settings > Developer settings > GitHub Apps
+# 2. Create or select your GitHub App
+# 3. Generate a private key
+# 4. Download the .pem file
+# 5. Save it as 'private-key.pem' in this directory
+# 6. Update GITHUB_APP_PRIVATE_KEY_PATH in .env.local

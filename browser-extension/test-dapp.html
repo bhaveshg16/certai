@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test DApp - With Certificate</title>
+    <!-- This meta tag should trigger certificate verification -->
+    <meta name="dapp-cert-id" content="TEST_CERT_123">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .button {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        .connect-wallet {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Test DApp with Certificate</h1>
+        <p>This is a test dapp that includes a certificate ID meta tag. The extension should detect this and verify the certificate.</p>
+        
+        <h2>DApp Features</h2>
+        <button class="connect-wallet" onclick="connectWallet()">Connect Wallet</button>
+        <button class="button" onclick="alert('Button clicked!')">Test Button</button>
+        
+        <h2>Certificate Information</h2>
+        <p>Certificate ID: <strong>TEST_CERT_123</strong></p>
+        <p>Expected behavior: Extension popup should show "Site Verified" when clicked.</p>
+        
+        <h2>Web3 Detection</h2>
+        <p>This page simulates a dapp by including web3 objects:</p>
+        <div id="web3-status"></div>
+    </div>
+
+    <script>
+        // Simulate web3 environment
+        window.ethereum = {
+            isMetaMask: true,
+            request: function() { return Promise.resolve(); }
+        };
+        
+        window.web3 = {
+            currentProvider: window.ethereum,
+            eth: {}
+        };
+        
+        function connectWallet() {
+            alert('Connect Wallet clicked! This is a dapp feature.');
+        }
+        
+        // Update web3 status
+        document.getElementById('web3-status').innerHTML = 
+            '<p>✅ window.ethereum detected: ' + (window.ethereum ? 'Yes' : 'No') + '</p>' +
+            '<p>✅ window.web3 detected: ' + (window.web3 ? 'Yes' : 'No') + '</p>' +
+            '<p>✅ Meta tag detected: ' + (document.querySelector('meta[name="dapp-cert-id"]') ? 'Yes' : 'No') + '</p>';
+    </script>
+</body>
+</html>
